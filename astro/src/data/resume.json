@@ -115,6 +115,13 @@
       "href": "https://memrey.ai"
     },
     {
+      "name": "BroID",
+      "category": "Identity",
+      "status": "Live demo",
+      "tagline": "Sign in with BroID: each site learns only an ID unique to it, and what you sign, you can prove you wrote.",
+      "href": "https://demo.broid.app"
+    },
+    {
       "name": "Andacity",
       "category": "Travel",
       "status": "In development",
