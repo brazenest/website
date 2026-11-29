@@ -1,5 +1,6 @@
 /**
  * Seed data from BUILD.md §2 "Seed data" table (palette/zone/proposed verbatim).
+ * Engineering order follows Alden's ranking (2026-11-29): Rotavox, Memrey, BroID, then Andacity.
  * `name` = the display name the UI actually shows in the rail + spectrum (BUILD.md leaves
  * `name` unspecified in the seed table; the rail/chips in v6-engine-r2.html show "Alden",
  * "The Bolt", "Night Signal"). `tagline` = the spectrum chip description from the source home.
@@ -18,7 +19,7 @@ export const venturesSeed = [
     name: 'Memrey',
     slug: 'memrey',
     zone: 'engineering' as const,
-    order: 1,
+    order: 2,
     tagline: 'AI photo archive. Plum ground, rising sun.',
     palette: { key: '#5B2470', hi: '#FF8A3D', deep: '#2A0F3A', lift: '#F4ECF8', on: '#FFFFFF' },
     proposed: false,
@@ -27,7 +28,7 @@ export const venturesSeed = [
     name: 'Rotavox',
     slug: 'rotavox',
     zone: 'engineering' as const,
-    order: 2,
+    order: 1,
     tagline: 'Music scheduling for radio.',
     // The product brand, from rotavox-website/src/styles/tokens.css: ink #0B0B0C, paper
     // #F2EFE6, volt #D4FF00. Its one hard rule — volt is legal only on ink — so light mode

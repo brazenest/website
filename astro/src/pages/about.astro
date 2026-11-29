@@ -55,7 +55,9 @@ const schema = [
 
 // Representative accent per discipline, pulled from the venture palettes so the two
 // columns speak the site's engineering / cinematic colour worlds without the live engine.
-const engAccent = venturesByZone().engineering[0]?.palette.key ?? '#6A7688'
+// Named, like the media accent below: the first engineering venture is Rotavox, whose ink key
+// would vanish on the dark ground.
+const engAccent = (ventures.find((v) => v.slug === 'memrey') ?? venturesByZone().engineering[0])?.palette.key ?? '#6A7688'
 const medAccent = (ventures.find((v) => v.slug === 'shadowcat') ?? venturesByZone().media[0])?.palette.key ?? '#6A7688'
 const accentFor = (a: string) => (a === 'media' ? medAccent : engAccent)
 ---

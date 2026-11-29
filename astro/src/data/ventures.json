@@ -19,29 +19,10 @@
     "proposed": false
   },
   {
-    "name": "Memrey",
-    "slug": "memrey",
-    "zone": "engineering",
-    "order": 1,
-    "tagline": "AI photo archive. Plum ground, rising sun.",
-    "palette": {
-      "key": "#5B2470",
-      "hi": "#FF8A3D",
-      "deep": "#2A0F3A",
-      "lift": "#F4ECF8",
-      "on": "#FFFFFF",
-      "keyDark": null,
-      "hiDark": null,
-      "onDark": null
-    },
-    "links": [],
-    "proposed": false
-  },
-  {
     "name": "Rotavox",
     "slug": "rotavox",
     "zone": "engineering",
-    "order": 2,
+    "order": 1,
     "tagline": "Music scheduling for radio.",
     "palette": {
       "key": "#0B0B0C",
@@ -59,6 +40,25 @@
         "url": "https://rotavox.com"
       }
     ],
+    "proposed": false
+  },
+  {
+    "name": "Memrey",
+    "slug": "memrey",
+    "zone": "engineering",
+    "order": 2,
+    "tagline": "AI photo archive. Plum ground, rising sun.",
+    "palette": {
+      "key": "#5B2470",
+      "hi": "#FF8A3D",
+      "deep": "#2A0F3A",
+      "lift": "#F4ECF8",
+      "on": "#FFFFFF",
+      "keyDark": null,
+      "hiDark": null,
+      "onDark": null
+    },
+    "links": [],
     "proposed": false
   },
   {
