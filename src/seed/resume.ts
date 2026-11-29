@@ -107,6 +107,14 @@ export const resumeSeed = {
       href: 'https://memrey.ai',
     },
     {
+      // From BroID's README and its live demo (demo.broid.app); BroID has no page on this site.
+      name: 'BroID',
+      category: 'Identity',
+      status: 'Live demo',
+      tagline: 'Sign in with BroID: each site learns only an ID unique to it, and what you sign, you can prove you wrote.',
+      href: 'https://demo.broid.app',
+    },
+    {
       name: 'Andacity',
       category: 'Travel',
       status: 'In development',

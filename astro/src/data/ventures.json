@@ -19,29 +19,10 @@
     "proposed": false
   },
   {
-    "name": "Memrey",
-    "slug": "memrey",
-    "zone": "engineering",
-    "order": 1,
-    "tagline": "AI photo archive. Plum ground, rising sun.",
-    "palette": {
-      "key": "#5B2470",
-      "hi": "#FF8A3D",
-      "deep": "#2A0F3A",
-      "lift": "#F4ECF8",
-      "on": "#FFFFFF",
-      "keyDark": null,
-      "hiDark": null,
-      "onDark": null
-    },
-    "links": [],
-    "proposed": false
-  },
-  {
     "name": "Rotavox",
     "slug": "rotavox",
     "zone": "engineering",
-    "order": 2,
+    "order": 1,
     "tagline": "Music scheduling for radio.",
     "palette": {
       "key": "#0B0B0C",
@@ -62,10 +43,53 @@
     "proposed": false
   },
   {
+    "name": "Memrey",
+    "slug": "memrey",
+    "zone": "engineering",
+    "order": 2,
+    "tagline": "AI photo archive. Plum ground, rising sun.",
+    "palette": {
+      "key": "#5B2470",
+      "hi": "#FF8A3D",
+      "deep": "#2A0F3A",
+      "lift": "#F4ECF8",
+      "on": "#FFFFFF",
+      "keyDark": null,
+      "hiDark": null,
+      "onDark": null
+    },
+    "links": [],
+    "proposed": false
+  },
+  {
+    "name": "BroID",
+    "slug": "broid",
+    "zone": "engineering",
+    "order": 3,
+    "tagline": "A personal identity for signing in to sites, built on the AT Protocol.",
+    "palette": {
+      "key": "#2456A6",
+      "hi": "#7FA8EB",
+      "deep": "#0F151D",
+      "lift": "#EDF2FA",
+      "on": "#FFFFFF",
+      "keyDark": null,
+      "hiDark": null,
+      "onDark": null
+    },
+    "links": [
+      {
+        "label": "demo.broid.app",
+        "url": "https://demo.broid.app"
+      }
+    ],
+    "proposed": false
+  },
+  {
     "name": "Andacity",
     "slug": "andacity",
     "zone": "engineering",
-    "order": 3,
+    "order": 4,
     "tagline": "Discovery-first travel planning.",
     "palette": {
       "key": "#2563EB",
@@ -84,7 +108,7 @@
     "name": "The Bolt",
     "slug": "bolt",
     "zone": "media",
-    "order": 4,
+    "order": 5,
     "tagline": "Molten orange. A station, built end to end.",
     "palette": {
       "key": "#FF3B1E",
