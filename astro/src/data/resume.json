@@ -96,7 +96,7 @@
     {
       "name": "Rotavox",
       "category": "Radio SaaS",
-      "status": "Early access",
+      "status": "In beta",
       "tagline": "Music scheduling and automation for radio — format clocks, separation rules and rotation, built to outclass legacy broadcast tools.",
       "href": "https://rotavox.com"
     },
@@ -104,7 +104,7 @@
       "name": "The BOLT",
       "category": "Internet radio",
       "status": "Live",
-      "tagline": "An active-rock Internet radio station and the flagship of the CLUBFM network — and the live proving ground for Rotavox.",
+      "tagline": "An active-rock Internet radio station, and the live proving ground for Rotavox: it runs on Rotavox every day.",
       "href": "https://thebolt.stream"
     },
     {

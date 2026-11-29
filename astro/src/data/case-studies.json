@@ -366,8 +366,8 @@
     "venture": "rotavox",
     "role": "Founder, architect, designer, sole engineer",
     "timeline": "2026 — present",
-    "status": "Early access — waitlist open at rotavox.com",
-    "hook": "Most internet radio still runs on shuffle. Rotavox schedules it the way a real station does — deliberately.",
+    "status": "In beta · free during the beta",
+    "hook": "Rotavox programs the music. Your DJ plays it. Build your clocks and rules once, and it writes every hour of your week, timed to end on the hour.",
     "stack": [
       "TypeScript",
       "React",
@@ -376,7 +376,7 @@
     ],
     "identityNote": "Ink ground, a volt signal — and volt only ever on ink. The colour of this page.",
     "problem": {
-      "drop": "AutoDJ isn't programming. It's shuffle with a nicer name — and it's what most internet radio is stuck running on.",
+      "drop": "AutoDJ rotates. It doesn't schedule.",
       "body": {
         "root": {
           "type": "root",
@@ -399,7 +399,7 @@
                   "mode": "normal",
                   "detail": 0,
                   "version": 1,
-                  "text": "Real stations don't shuffle. They run format clocks, they keep the same artists and titles apart, they change the sound by daypart, and they rotate a library across gold, recurrent and current pools with intent. That kind of scheduling has always lived in expensive, aging desktop software. Rotavox brings it to the platforms independent broadcasters actually run — starting with RadioDJ — as software that feels like this decade."
+                  "text": "Programmed stations run format clocks, keep the same artists and titles apart, change the sound by daypart, and rotate their library across gold, recurrent and current categories on purpose. That kind of scheduling has always lived in expensive, aging desktop software. Rotavox brings it to independent stations as software that feels like this decade: approved logs play live in RadioDJ through the Rotavox Runner, and stations on other playout systems export each log as a file."
                 }
               ]
             }
@@ -422,7 +422,7 @@
       },
       {
         "lead": "Category rotation",
-        "body": "gold, recurrent and current pools, rotated on purpose instead of left to random."
+        "body": "gold, recurrent and current categories, each rotated on purpose and measured against its own turnover target."
       },
       {
         "lead": "History-aware scheduling",
@@ -430,7 +430,7 @@
       },
       {
         "lead": "Platform integration",
-        "body": "works with RadioDJ today; LibreTime and more platforms are on the roadmap."
+        "body": "approved logs play live in RadioDJ through the Rotavox Runner, a small Windows app; stations on any other playout system export each log as a file."
       }
     ],
     "queryTrace": null,
@@ -463,7 +463,7 @@
     ],
     "interface": {
       "mode": "show",
-      "note": "Hard crops of the Cockpit (app.rotavox.com) running The BOLT — real clocks, a real grid, a log that is airing right now."
+      "note": "Hard crops of Rotavox (app.rotavox.com) running The BOLT: real clocks, a real grid, and a log on air."
     },
     "results": [
       {
@@ -471,15 +471,15 @@
         "label": "rotation pools — gold, recurrent, current"
       },
       {
-        "value": "0",
-        "label": "random shuffle in a Rotavox schedule"
+        "value": "1",
+        "label": "station on air every day: The BOLT"
       },
       {
         "value": "1",
         "label": "engineer, from the scheduler to rotavox.com"
       }
     ],
-    "resultsCaveat": "Rotavox is in early access — join the waitlist at rotavox.com. Real usage numbers replace these as it opens up."
+    "resultsCaveat": "Rotavox is free during the beta: request access at rotavox.com. Real usage numbers replace these as more stations come on air."
   },
   {
     "venture": "andacity",

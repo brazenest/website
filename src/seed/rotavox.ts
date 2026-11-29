@@ -3,17 +3,18 @@ import { richText } from './lexical'
 /**
  * Rotavox case study.
  *
- * Content aligned to the live product at https://rotavox.com ("Program your sound" — a
- * music scheduler that replaces AutoDJ with real rotation). Status reflects the site's own
- * language (in development / early access), NOT "in production". The query-trace, decision-
+ * Content aligned to the live product at https://rotavox.com ("Program your sound") and to the
+ * Rotavox brand kit (~/a/rotavox/brand/BRAND.md, 2026-11-20): AutoDJ is never called random or
+ * shuffle, the beta is "free during the beta" (no waitlist, no prices), and "Cockpit" is a
+ * retired name. Status is the beta, NOT "in production". The query-trace, decision-
  * log and architecture diagram are intentionally omitted rather than invented — author them
  * in Payload when ready. ⚠ the stack is still a draft to confirm/replace.
  */
 export const rotavoxCaseStudySeed = {
   role: 'Founder, architect, designer, sole engineer',
   timeline: '2026 — present',
-  status: 'Early access — waitlist open at rotavox.com',
-  hook: 'Most internet radio still runs on shuffle. Rotavox schedules it the way a real station does — deliberately.',
+  status: 'In beta · free during the beta',
+  hook: 'Rotavox programs the music. Your DJ plays it. Build your clocks and rules once, and it writes every hour of your week, timed to end on the hour.',
   // ⚠ draft stack — confirm/replace in Payload.
   stack: [
     { value: 'TypeScript' },
@@ -23,9 +24,9 @@ export const rotavoxCaseStudySeed = {
   ],
   identityNote: 'Ink ground, a volt signal — and volt only ever on ink. The colour of this page.',
   problem: {
-    drop: "AutoDJ isn't programming. It's shuffle with a nicer name — and it's what most internet radio is stuck running on.",
+    drop: "AutoDJ rotates. It doesn't schedule.",
     body: richText([
-      'Real stations don\'t shuffle. They run format clocks, they keep the same artists and titles apart, they change the sound by daypart, and they rotate a library across gold, recurrent and current pools with intent. That kind of scheduling has always lived in expensive, aging desktop software. Rotavox brings it to the platforms independent broadcasters actually run — starting with RadioDJ — as software that feels like this decade.',
+      'Programmed stations run format clocks, keep the same artists and titles apart, change the sound by daypart, and rotate their library across gold, recurrent and current categories on purpose. That kind of scheduling has always lived in expensive, aging desktop software. Rotavox brings it to independent stations as software that feels like this decade: approved logs play live in RadioDJ through the Rotavox Runner, and stations on other playout systems export each log as a file.',
     ]),
   },
   built: [
@@ -43,7 +44,7 @@ export const rotavoxCaseStudySeed = {
     },
     {
       lead: 'Category rotation',
-      body: 'gold, recurrent and current pools, rotated on purpose instead of left to random.',
+      body: 'gold, recurrent and current categories, each rotated on purpose and measured against its own turnover target.',
     },
     {
       lead: 'History-aware scheduling',
@@ -51,23 +52,23 @@ export const rotavoxCaseStudySeed = {
     },
     {
       lead: 'Platform integration',
-      body: 'works with RadioDJ today; LibreTime and more platforms are on the roadmap.',
+      body: 'approved logs play live in RadioDJ through the Rotavox Runner, a small Windows app; stations on any other playout system export each log as a file.',
     },
   ],
   results: [
     { value: '3', label: 'rotation pools — gold, recurrent, current' },
-    { value: '0', label: 'random shuffle in a Rotavox schedule' },
+    { value: '1', label: 'station on air every day: The BOLT' },
     { value: '1', label: 'engineer, from the scheduler to rotavox.com' },
   ],
   resultsCaveat:
-    'Rotavox is in early access — join the waitlist at rotavox.com. Real usage numbers replace these as it opens up.',
+    'Rotavox is free during the beta: request access at rotavox.com. Real usage numbers replace these as more stations come on air.',
   interface: {
     mode: 'show' as const,
-    note: 'Hard crops of the Cockpit (app.rotavox.com) running The BOLT — real clocks, a real grid, a log that is airing right now.',
+    note: 'Hard crops of Rotavox (app.rotavox.com) running The BOLT: real clocks, a real grid, and a log on air.',
   },
 }
 
-/** Cockpit screenshots (src/seed/assets/rotavox), uploaded by the seed and wired into `screens`. */
+/** Rotavox app screenshots (src/seed/assets/rotavox), uploaded by the seed and wired into `screens`. */
 export const rotavoxScreenFiles = [
   { file: 'rotavox/rotavox-week-grid.png', alt: 'Week grid — which clock plays each hour, across a two-week rotation' },
   { file: 'rotavox/rotavox-airing-log.png', alt: 'An airing log — projected vs. actual air time, item by item' },
