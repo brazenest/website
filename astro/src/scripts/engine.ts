@@ -158,17 +158,35 @@ export function initTheme() {
   }
 
   const root = document.documentElement
-  const modeBtn = document.getElementById('mode')
-  if (modeBtn) {
-    modeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'
-      root.setAttribute('data-mode', next)
-      saveMode(next)
-    })
+  const mq = window.matchMedia('(prefers-color-scheme: dark)')
+  const group = document.getElementById('mode')
+  // Three choices: System (no stored choice; follow the device), Light or Dark.
+  const mark = () => {
+    const choice = storedMode() ?? 'system'
+    group?.querySelectorAll<HTMLButtonElement>('[data-theme]').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.theme === choice)),
+    )
   }
+  group?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-theme]')
+    if (!b) return
+    const t = b.dataset.theme
+    if (t === 'light' || t === 'dark') {
+      root.setAttribute('data-mode', t)
+      saveMode(t)
+    } else {
+      try {
+        localStorage.removeItem(THEME_KEY)
+      } catch {
+        /* ignore */
+      }
+      root.setAttribute('data-mode', mq.matches ? 'dark' : 'light')
+    }
+    mark()
+  })
+  mark()
 
   // Follow the OS theme live, but only while the user has no active stored choice.
-  const mq = window.matchMedia('(prefers-color-scheme: dark)')
   mq.addEventListener?.('change', (e) => {
     if (storedMode()) return
     root.setAttribute('data-mode', e.matches ? 'dark' : 'light')

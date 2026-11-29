@@ -1,39 +1,84 @@
 ---
 /**
- * HOME (v7) — the site is a conversation.
+ * HOME (v7, round 3 of "08 Ask Rotavox") — the site is a conversation that opens on Rotavox.
  *
  * A visitor asks; the chat Worker (chat-worker/) answers from the site's own published
- * content and links the real pages as it goes. The rest of the site stays as plain pages to
- * land on, and this page still server-renders a headline, an intro and a link to every
- * section, so crawlers and no-JS visitors get a working home page.
+ * content and links the real pages as it goes. Before anyone asks, the page shows one
+ * answered question ("What has Alden built, and how?") whose answer IS the work, ranked as
+ * Alden ranks it: 01 Rotavox, 02 Memrey, 03 BroID. It server-renders in full, so crawlers and
+ * no-JS visitors get a working home page.
+ *
+ * Layout (chat.css): one fluid page. Below 1200px it is a single column (intro, question box,
+ * suggestions, then the answer). From 1200px the intro and question box sit in a sticky left
+ * column beside the answer. Type and spacing grow with the viewport and stop at 2560px.
  *
  * Colour: the page starts in the house grey; src/scripts/chat.ts moves <html data-work> to
- * whichever venture the latest answer links, so the conversation drives the colour engine.
+ * whichever venture the latest answer links. The product cards keep their own brand colours:
+ * Rotavox is always ink (its volt is legal only on ink); Memrey and BroID follow the theme.
  * There are deliberately no [data-zone] sections here, so the scroll engine never overrides it.
  */
+import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
-import { about, siteMeta, venturesBySlug } from '../lib/content'
+import { siteMeta, venturesBySlug, caseStudiesByVentureSlug, caseStudyHref } from '../lib/content'
+import { mediaImage } from '../lib/media'
 import { PAGE_KEYWORDS } from '../lib/seo'
 import '../styles/chat.css'
 
-const suggestions: { q: string; work: string }[] = [
-  { q: 'What does Alden do?', work: 'house' },
-  { q: 'What is Rotavox, and how did he build it?', work: 'rotavox' },
-  { q: 'How does Memrey find a photo?', work: 'memrey' },
-  { q: 'Tell me about The Bolt.', work: 'bolt' },
-  { q: 'Show me his film work.', work: 'shadowcat' },
-  { q: 'Is he open to new roles?', work: 'house' },
-].filter((s) => s.work === 'house' || venturesBySlug[s.work])
+type Q = { q: string; work: string }
+const groups: { label: string; items: Q[] }[] = [
+  {
+    label: 'Run a station',
+    items: [
+      { q: 'Can Rotavox run my RadioDJ station?', work: 'rotavox' },
+      { q: 'What does a format clock do?', work: 'rotavox' },
+      { q: 'What does Rotavox cost?', work: 'rotavox' },
+    ],
+  },
+  {
+    label: 'Hiring',
+    items: [
+      { q: 'How did he build Rotavox alongside AI?', work: 'rotavox' },
+      { q: 'What did he do at Ancestry and NBCUniversal?', work: 'house' },
+    ],
+  },
+  {
+    label: 'His other work',
+    items: [
+      { q: 'What is Memrey?', work: 'memrey' },
+      { q: 'What is BroID?', work: 'broid' },
+      { q: 'Tell me about The Bolt.', work: 'bolt' },
+      { q: 'Show me his film work.', work: 'shadowcat' },
+    ],
+  },
+].map((g) => ({ ...g, items: g.items.filter((s) => s.work === 'house' || venturesBySlug[s.work]) }))
 
-// The About intro is written in the first person; the chat speaks about Alden in the third.
-const lead = (about.intro ?? '').replace(/^I[’']m a/, 'Alden is a')
-
+// The Rotavox card's real screen: the format clock, from the case study.
+const clockRef = caseStudiesByVentureSlug.rotavox?.screens?.find((s) => s?.filename === 'rotavox-format-clock.png') ?? null
+const clockImg = mediaImage(clockRef)
+const memreyPage = caseStudyHref('memrey')
 const browse = siteMeta.nav.filter((n) => n.href !== '/')
+
+// A sample Rotavox clock for the card: one hour, clockwise from the top (same hour as the
+// design canvas). [path, category colour]
+const dial: [string, string][] = [
+  ['M100.0 8.0 A92 92 0 0 1 114.4 9.1 L108.4 46.7 A54 54 0 0 0 100.0 46.0 Z', '#2BB3A6'],
+  ['M114.4 9.1 A92 92 0 0 1 167.7 37.7 L139.7 63.4 A54 54 0 0 0 108.4 46.7 Z', '#9B87F5'],
+  ['M167.7 37.7 A92 92 0 0 1 191.9 95.2 L153.9 97.2 A54 54 0 0 0 139.7 63.4 Z', '#5B9BF0'],
+  ['M191.9 95.2 A92 92 0 0 1 192.0 102.9 L154.0 101.7 A54 54 0 0 0 153.9 97.2 Z', '#CFC15A'],
+  ['M192.0 102.9 A92 92 0 0 1 171.5 157.9 L142.0 134.0 A54 54 0 0 0 154.0 101.7 Z', '#E3A450'],
+  ['M171.5 157.9 A92 92 0 0 1 115.3 190.7 L109.0 153.2 A54 54 0 0 0 142.0 134.0 Z', '#E0707A'],
+  ['M115.3 190.7 A92 92 0 0 1 56.5 181.1 L74.5 147.6 A54 54 0 0 0 109.0 153.2 Z', '#9B87F5'],
+  ['M56.5 181.1 A92 92 0 0 1 49.9 177.2 L70.6 145.3 A54 54 0 0 0 74.5 147.6 Z', '#CFC15A'],
+  ['M49.9 177.2 A92 92 0 0 1 12.5 128.4 L48.6 116.7 A54 54 0 0 0 70.6 145.3 Z', '#5B9BF0'],
+  ['M12.5 128.4 A92 92 0 0 1 12.8 70.7 L48.8 82.8 A54 54 0 0 0 48.6 116.7 Z', '#5CC98A'],
+  ['M12.8 70.7 A92 92 0 0 1 53.2 20.8 L72.5 53.5 A54 54 0 0 0 48.8 82.8 Z', '#E3A450'],
+  ['M53.2 20.8 A92 92 0 0 1 91.3 8.4 L94.9 46.2 A54 54 0 0 0 72.5 53.5 Z', '#9B87F5'],
+]
 ---
 
 <Base
   title="Alden Gillespy — Software Engineer & Video Producer"
-  description="Ask anything about Alden Gillespy — the products he builds and runs, the films he shoots, his experience and how to work with him. Answers link straight to the case studies, films and writing."
+  description="Ask anything about Alden Gillespy and the products he builds: Rotavox, a music scheduler for independent radio, then Memrey and BroID. Answers link straight to the case studies, films and writing."
   keywords={PAGE_KEYWORDS.home}
   ogKey="home"
   zone="neutral"
@@ -41,55 +86,154 @@ const browse = siteMeta.nav.filter((n) => n.href !== '/')
   bare
 >
   <section class="chat" id="chat">
-    <div class="chat__col">
-      <header class="chat__intro">
-        <span class="mono">Salt Lake City · Engineer &amp; filmmaker</span>
-        <h1>Ask me about Alden.</h1>
-        <p class="chat__lead">{lead}</p>
-        <ul class="chat__suggest" aria-label="Suggested questions">
+    <div class="chat__grid">
+      <div class="chat__side">
+        <header class="chat__intro">
+          <p class="chat__kicker mono">
+            <span>Salt Lake City · Founder of Rotavox</span>
+            <a class="chat__avail" href="/contact" data-contact-open><i aria-hidden="true"></i>Available for work</a>
+          </p>
+          <h1>Ask me about Rotavox.</h1>
+          <p class="chat__lead">
+            Alden Gillespy designs, builds and runs Rotavox, a music scheduler for independent radio. Ask about it, about Memrey and BroID, or about anything else he’s made.
+          </p>
+        </header>
+
+        <form class="composer" id="chat-form" autocomplete="off">
+          <div class="composer__in">
+            <label class="sr" for="chat-input">Ask about Alden and his work</label>
+            <textarea
+              id="chat-input"
+              class="ph-no-capture"
+              rows="2"
+              maxlength="1500"
+              placeholder="What has Alden built, and how?"
+              enterkeyhint="send"></textarea>
+            <button id="chat-send" class="composer__send" type="submit" aria-label="Send" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="composer__note">
+            <span>AI guide · answers only from this site and links the pages it used · can make mistakes</span>
+            <button type="button" id="chat-reset" class="composer__reset">New chat</button>
+          </p>
+        </form>
+
+        <div class="chat__groups" role="group" aria-label="Suggested questions">
           {
-            suggestions.map((s) => (
-              <li>
-                <button type="button" class="suggest" data-ask={s.q} data-work={s.work}>
-                  {s.q}
-                </button>
-              </li>
+            groups.map((g) => (
+              <div class="chat__group">
+                <span class="chat__glabel mono">{g.label}</span>
+                <ul class="chat__suggest">
+                  {g.items.map((s) => (
+                    <li>
+                      <button type="button" class="suggest" data-ask={s.q} data-work={s.work}>
+                        {s.q}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))
           }
-        </ul>
-      </header>
+        </div>
+      </div>
 
-      <div id="chat-log" class="chat__log ph-no-capture" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <div class="chat__main">
+        <section class="showcase" aria-labelledby="showcase-t">
+          <h2 id="showcase-t" class="chat__glabel mono">A first question, answered</h2>
+          <p class="msg msg--user">What has Alden built, and how?</p>
+          <span class="chat__glabel mono">AI guide</span>
+          <p class="showcase__answer">
+            Three products, in this order. Rotavox comes first: a music scheduler for independent radio, on air every day at The BOLT. Memrey is next, then BroID. He designs and builds them himself, working with AI agents in Claude Code, Codex and GitHub Copilot. Before that, he was a senior software engineer at Ancestry and a lead software engineer at NBCUniversal (GolfNow).
+          </p>
 
-      <nav class="chat__browse" aria-label="Browse the site">
-        <span class="mono">Or browse</span>
-        {browse.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a href="/contact" data-contact-open>Contact</a>
-      </nav>
+          <article class="pcard pcard--rvx" aria-labelledby="rvx-t">
+            <div class="pcard__text">
+              <p class="pcard__head">
+                <span class="pcard__rank">01</span>
+                <span class="pcard__name">
+                  <svg viewBox="8 8 48 48" width="24" height="24" aria-hidden="true"><path d="M 32 32 L 26.9 12.98 A 19.69 19.69 0 0 1 37.1 12.98 Z" fill="#D4FF00"/><circle cx="32" cy="32" r="21.79" fill="none" stroke="#F2EFE6" stroke-width="3.79"/><circle cx="32" cy="32" r="1.3" fill="#F2EFE6"/></svg>
+                  Rotavox
+                </span>
+                <span class="pcard__status mono">In beta · music scheduling for radio</span>
+              </p>
+              <h3 id="rvx-t" class="pcard__title pcard__title--xl">Program your sound.</h3>
+              <p class="pcard__body">Rotavox programs the music. Your DJ plays it. Build your clocks and rules once, and it writes every hour of your week, timed to end on the hour.</p>
+            </div>
+            <figure class="pcard__dial">
+              <svg viewBox="0 0 200 200" role="img" aria-label="A sample Rotavox clock: one hour, read clockwise from the top. A station ID, then songs from the Power, Current, Gold, Recurrent and New categories, with two sweepers between them.">
+                <g stroke="#0B0B0C" stroke-width="2">{dial.map(([d, c]) => <path d={d} fill={c} />)}</g>
+                <text x="100" y="98" text-anchor="middle" class="pcard__dialt">60:00</text>
+                <text x="100" y="116" text-anchor="middle" class="pcard__dials">ONE HOUR</text>
+              </svg>
+              <figcaption class="mono">A sample clock</figcaption>
+            </figure>
+            {
+              clockImg && (
+                <div class="pcard__shot">
+                  <Image src={clockImg} alt={clockRef?.alt ?? 'Rotavox format clock'} widths={[640, 1020]} sizes="(min-width: 1200px) 58vw, 100vw" />
+                </div>
+              )
+            }
+            <div class="pcard__actions">
+              <a class="pcard__cta" href="https://app.rotavox.com/request-access">Request beta access</a>
+              <span class="pcard__note">Free during the beta.</span>
+              <a class="pcard__onair" href="https://thebolt.stream"><i aria-hidden="true"></i>The BOLT is on air ↗</a>
+            </div>
+          </article>
+
+          <div class="pcards">
+            <article class="pcard pcard--mem" aria-labelledby="mem-t">
+              <p class="pcard__head">
+                <svg viewBox="0 0 200 200" width="40" height="40" aria-hidden="true"><defs><clipPath id="mb_c"><rect x="10" y="10" width="180" height="180" rx="44"/></clipPath><radialGradient id="mb_s" gradientUnits="userSpaceOnUse" cx="100" cy="126" r="48"><stop offset="0" stop-color="#FFEFCF"/><stop offset="0.38" stop-color="#FFC46B"/><stop offset="0.76" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FF7E5F"/></radialGradient><radialGradient id="mb_g" gradientUnits="userSpaceOnUse" cx="100" cy="182" r="132"><stop offset="0" stop-color="#FFB25C" stop-opacity="0.9"/><stop offset="0.42" stop-color="#FF8E5C" stop-opacity="0.42"/><stop offset="1" stop-color="#FF7E5F" stop-opacity="0"/></radialGradient></defs><rect x="10" y="10" width="180" height="180" rx="44" fill="#1F1633"/><g clip-path="url(#mb_c)"><rect x="10" y="10" width="180" height="180" fill="url(#mb_g)"/><circle cx="100" cy="126" r="86" fill="none" stroke="#FFB25C" stroke-width="2" opacity="0.16"/><circle cx="100" cy="126" r="68" fill="none" stroke="#FFB25C" stroke-width="2.2" opacity="0.26"/><circle cx="100" cy="126" r="48" fill="url(#mb_s)"/></g><rect x="11" y="11" width="178" height="178" rx="43" fill="none" stroke="#FFB25C" stroke-width="1.5" opacity="0.14"/></svg>
+                <span class="pcard__name">Memrey</span>
+                <span class="pcard__rank pcard__rank--end">02 · In development</span>
+              </p>
+              <h3 id="mem-t" class="pcard__title">The moments you carry, in a warmer light.</h3>
+              <p class="pcard__body">Memrey reads your photos for what’s in them (the people, the place, the feeling) and helps you find your way back to the moment you were looking for.</p>
+              <p class="pcard__links">
+                <a class="pcard__pill pcard__pill--key" href="https://memrey.ai">Join the waitlist ↗</a>
+                {memreyPage && <a class="pcard__pill" href={memreyPage}>Case study</a>}
+              </p>
+            </article>
+
+            <article class="pcard pcard--bro" aria-labelledby="bro-t">
+              <p class="pcard__head">
+                <span class="pcard__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="4"/><path d="M13 12h8M18 12v3M21 12v2"/></svg></span>
+                <span class="pcard__name">BroID</span>
+                <span class="pcard__rank pcard__rank--end">03 · Live demo</span>
+              </p>
+              <h3 id="bro-t" class="pcard__title">Sign in with BroID.</h3>
+              <p class="pcard__body">A personal identity for signing in to sites, built on the AT Protocol. Each site learns only an ID unique to it, and what you sign, you can prove you wrote.</p>
+              <p class="pcard__links">
+                <a class="pcard__pill pcard__pill--key" href="https://demo.broid.app">Try the demo ↗</a>
+              </p>
+            </article>
+          </div>
+
+          <p class="showcase__more">
+            <span class="chat__glabel mono">Ask next</span>
+            <button type="button" class="suggest" data-ask="Can Rotavox run my RadioDJ station?" data-work="rotavox">Can Rotavox run my RadioDJ station?</button>
+            <button type="button" class="suggest" data-ask="Tell me more about Memrey." data-work="memrey">Tell me more about Memrey.</button>
+          </p>
+        </section>
+
+        <div id="chat-log" class="chat__log ph-no-capture" role="log" aria-live="polite" aria-label="Conversation"></div>
+      </div>
     </div>
 
-    <form class="composer" id="chat-form" autocomplete="off">
-      <div class="composer__in">
-        <label class="sr" for="chat-input">Ask about Alden</label>
-        <textarea
-          id="chat-input"
-          class="ph-no-capture"
-          rows="1"
-          maxlength="1500"
-          placeholder="Ask about his work, experience, films…"
-          enterkeyhint="send"></textarea>
-        <button id="chat-send" class="composer__send" type="submit" aria-label="Send" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <p class="composer__note">
-        <span>AI guide · answers only from this site · can make mistakes</span>
-        <button type="button" id="chat-reset" class="composer__reset">New chat</button>
-      </p>
-    </form>
+    <nav class="chat__browse" aria-label="Browse the site">
+      <span class="mono">Or browse</span>
+      <a href="https://rotavox.com">Rotavox</a>
+      {memreyPage && <a href={memreyPage}>Memrey</a>}
+      <a href="https://demo.broid.app">BroID</a>
+      {browse.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/contact" data-contact-open>Contact</a>
+    </nav>
 
     <noscript>
-      <p class="chat__nojs">The chat needs JavaScript. Everything it knows is on the pages above.</p>
+      <p class="chat__nojs">The chat needs JavaScript. Everything it knows is on the pages linked above.</p>
     </noscript>
   </section>
 

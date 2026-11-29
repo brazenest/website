@@ -216,16 +216,15 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:.96;text-wrap:balance;font-weight
 .menu a:hover{color:var(--ink)}
 .menu a[aria-current="page"]{color:var(--ink);font-weight:700}
 .menu a[aria-current="page"]::after,.menu a:hover::after{transform:scaleX(1)}
-.tmode{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--line);color:var(--muted);transition:color 160ms,border-color 160ms}
-.tmode:hover{color:var(--ink);border-color:var(--ink)}
+/* Theme switch: System / Light / Dark as one square-edged group. The pressed button is the
+   visitor's choice (System = no stored choice). Desktop shows icons; the mobile panel adds words. */
+.tmode{display:inline-flex;flex:none;border:1px solid var(--line)}
+.tmode button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:color 160ms,background-color 160ms}
+.tmode button + button{border-left:1px solid var(--line)}
+.tmode button:hover{color:var(--ink)}
+.tmode button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .tmode svg{width:15px;height:15px}
-[data-mode="light"] .tmode .moon{display:none}
-[data-mode="dark"]  .tmode .sun{display:none}
-/* Toggle label — desktop shows the icon alone; the mobile panel needs a worded row.
-   The word names the ACTION, so it flips with the current mode. */
-.tmode__t{display:none}
-.tmode__t::after{content:"Dark mode"}
-[data-mode="dark"] .tmode__t::after{content:"Light mode"}
+.tmode__l,.tmode__t{display:none}
 
 /* Hamburger — desktop-hidden; two bars that cross into an X when the panel is open. */
 .navbtn{
@@ -630,13 +629,13 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:.96;text-wrap:balance;font-weight
   .menu{flex-direction:column;align-items:stretch;gap:0;width:100%}
   .menu a{font-size:18px;color:var(--ink);padding-block:15px;border-bottom:1px solid var(--line)}
   .menu a::after{bottom:-1px;height:2px}
-  /* The toggle stops being a 34px square and becomes the panel's last row. */
-  .tmode{
-    width:100%;height:auto;display:flex;justify-content:flex-start;align-items:center;gap:12px;
-    border:0;padding-block:15px;font-size:18px;font-weight:500;color:var(--muted)}
-  .tmode:hover{border-color:transparent}
-  .tmode svg{width:18px;height:18px}
-  .tmode__t{display:inline}
+  /* The theme switch becomes the panel's last row, with words. */
+  .tmode{width:100%;align-items:center;gap:8px;border:0;padding-block:12px}
+  .tmode__t{display:inline;margin-right:auto;font-size:18px;font-weight:500;color:var(--muted)}
+  .tmode button{width:auto;height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);font:inherit;font-size:15px}
+  .tmode button + button{border-left:1px solid var(--line)}
+  .tmode svg{width:17px;height:17px}
+  .tmode__l{display:inline}
 }
 @keyframes navdrop{from{opacity:0;transform:translateY(-10px)}}
 /* Scroll lock while the panel is open — set by nav.ts, not by a :has() guess. */
