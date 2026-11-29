@@ -129,8 +129,9 @@ export const aboutSeed = {
     },
   ],
   now: {
-    text: 'Rebuilding this site on Payload + Astro, shipping products under Radiant Ventures, and writing again on the blog.',
-    updated: '2026-07-01T00:00:00.000Z',
+    // Alden, 2026-11-29: available for any work.
+    text: 'Available for work, and open to any role or project. Building Rotavox, a music scheduler for independent radio that runs The BOLT every day, with Memrey and BroID alongside it.',
+    updated: '2026-11-29T00:00:00.000Z',
   },
   selectedWork: [
     { label: 'Engineering', href: '/engineering', blurb: 'Products I’ve built, start to finish.' },
